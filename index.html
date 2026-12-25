@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number to Tamil Words</title>
+<meta name="description" content="Converter that turns a number into Tamil words, English transliteration and Tamil numerals as you type. Has a drifting backdrop of Tamil letters and numerals, a theme colour picker, dark and light modes, and copy buttons.">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div id="backdrop" lang="ta" aria-hidden="true"></div>
+<header class="bar">
+  <div class="brand">
+    <span class="logo" lang="ta" aria-hidden="true">௧</span>
+    <div><h1>Number to Tamil Words</h1><p lang="ta">எண்ணிலிருந்து தமிழ்ச் சொல்</p></div>
+  </div>
+  <div class="tools">
+    <div class="swatches" role="group" aria-label="Theme colour">
+      <button type="button" class="swatch" data-color="#b4432f" style="--c:#b4432f" aria-label="Brick red"></button>
+      <button type="button" class="swatch" data-color="#0f766e" style="--c:#0f766e" aria-label="Teal"></button>
+      <button type="button" class="swatch" data-color="#4f46e5" style="--c:#4f46e5" aria-label="Indigo"></button>
+      <button type="button" class="swatch" data-color="#be185d" style="--c:#be185d" aria-label="Pink"></button>
+      <label class="swatch custom" title="Pick any colour"><input type="color" id="color" aria-label="Pick any theme colour"></label>
+    </div>
+    <button type="button" id="mode" class="btn"></button>
+  </div>
+</header>
+
+<main>
+  <section class="card entry">
+    <label for="number">Enter a number</label>
+    <div class="field">
+      <input id="number" type="text" inputmode="numeric" autocomplete="off" placeholder="1,23,456" aria-describedby="message" autofocus>
+      <button type="button" id="clear" class="btn" hidden>Clear</button>
+    </div>
+    <div class="chips" aria-label="Examples">
+      <span>Try:</span>
+      <button type="button" class="chip">108</button>
+      <button type="button" class="chip">2026</button>
+      <button type="button" class="chip">1,00,000</button>
+      <button type="button" class="chip">25,00,00,000</button>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="traditional" checked>
+      <span class="track" aria-hidden="true"></span>
+      <span>Traditional names <small>(<span lang="ta">அற்புதம், நிகர்ப்புதம்</span>) apply from 10 crore, up to 10 digits</small></span>
+    </label>
+    <p id="message" role="status"></p>
+  </section>
+
+  <section class="results">
+    <article class="card hero">
+      <header><h2>Tamil words</h2><button type="button" class="btn" data-copy="tamil">Copy</button></header>
+      <output id="tamil" lang="ta" for="number"></output>
+    </article>
+    <article class="card wide">
+      <header><h2>English transliteration</h2><button type="button" class="btn" data-copy="english">Copy</button></header>
+      <output id="english" for="number"></output>
+    </article>
+    <article class="card">
+      <header><h2>Tamil numerals</h2><button type="button" class="btn" data-copy="tamilNumerals">Copy</button></header>
+      <output id="tamilNumerals" lang="ta" for="number"></output>
+    </article>
+    <article class="card">
+      <header><h2>Indian grouping</h2><button type="button" class="btn" data-copy="grouped">Copy</button></header>
+      <output id="grouped" for="number"></output>
+    </article>
+  </section>
+  <button type="button" id="copyAll" class="btn primary">Copy all results</button>
+</main>
+
+<script src="tamil-numbers.js"></script>
+<script src="app.js"></script>
+<script src="background.js"></script>
+</body>
+</html>
